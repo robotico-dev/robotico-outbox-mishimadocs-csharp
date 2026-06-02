@@ -1,12 +1,14 @@
-# Robotico.Outbox.Mishima
+# Robotico.Outbox.MishimaDocs
+[![Woodpecker CI](https://dvalin.robotico.dev/api/badges/robotico/robotico-outbox-mishimadocs-csharp/status.svg)](https://dvalin.robotico.dev/robotico/robotico-outbox-mishimadocs-csharp)
+
 
 [![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/10.0)
 [![C#](https://img.shields.io/badge/C%23-latest-239120?logo=csharp)](https://learn.microsoft.com/dotnet/csharp/)
 [![MishimaDocs](https://img.shields.io/badge/MishimaDocs-engine-5C4EE5)](https://www.nuget.org/packages/MishimaDocs)
-[![NuGet](https://img.shields.io/badge/NuGet-Robotico.Outbox.Mishima-blue?logo=nuget)](https://github.com/robotico-dev/robotico-outbox-mishimadocs-csharp/packages)
+[![NuGet](https://img.shields.io/badge/NuGet-Robotico.Outbox.MishimaDocs-blue?logo=nuget)](https://github.com/robotico-dev/robotico-outbox-mishimadocs-csharp/packages)
 [![Robotico](https://img.shields.io/badge/Robotico-Tier%203%20adapter-1f883d?logo=github)](https://github.com/robotico-dev)
 
-NuGet package id: **`Robotico.Outbox.Mishima`** — `IOutbox` on **MishimaDocs** (one JSON document per message). Optional `IMishimaWriteBatch` / `IMishimaAsyncWriteBatch` defers persistence until commit when you use MishimaDocs batch APIs in application code.
+NuGet package id: **`Robotico.Outbox.MishimaDocs`** — `IOutbox` on **MishimaDocs** (one JSON document per message). Optional `IMishimaWriteBatch` / `IMishimaAsyncWriteBatch` defers persistence until commit when you use MishimaDocs batch APIs in application code.
 
 **Target framework:** `net10.0` only (matches the MishimaDocs engine).
 
@@ -25,9 +27,9 @@ Application-level guidance: link:../build/ROBOTICO_APPLICATION_ARCHITECTURE.adoc
 **MishimaDocs dependency (dual mode):** when `mishima-suite/mishima-docs` exists at `MishimaDocsProjectPath` (two levels up from this adapter folder — typical Robotico monorepo layout under `csharp/`), MSBuild uses a **ProjectReference** to the engine sources. Otherwise restore uses **`MishimaDocs`** from NuGet at the version pinned in `Directory.Packages.props` (publish that package to your feed, or use `ROBOTICO_USE_LOCAL_NUGETS` / `csharp/nugets` per `csharp/build/ROBOTICO_NUGET_DUAL_MODE_PLAN.adoc`).
 
 ```bash
-dotnet restore Robotico.Outbox.Mishima.sln
-dotnet build Robotico.Outbox.Mishima.sln -c Release
-dotnet test Robotico.Outbox.Mishima.sln -c Release
+dotnet restore Robotico.Outbox.MishimaDocs.sln
+dotnet build Robotico.Outbox.MishimaDocs.sln -c Release
+dotnet test Robotico.Outbox.MishimaDocs.sln -c Release
 ```
 
 ## CI and quality bar
