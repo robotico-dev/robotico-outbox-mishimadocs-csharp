@@ -4,10 +4,10 @@ using MishimaDocs.IO;
 using Robotico.Result.Errors;
 using Xunit;
 
-namespace Robotico.Outbox.Mishima.Tests;
+namespace Robotico.Outbox.MishimaDocs.Tests;
 
-/// <summary>Tests for <see cref="MishimaOutbox"/>.</summary>
-public sealed class MishimaOutboxTests
+/// <summary>Tests for <see cref="MishimaDocsOutbox"/>.</summary>
+public sealed class MishimaDocsOutboxTests
 {
     private static IMishimaDatabase CreateDatabase()
     {
@@ -21,7 +21,7 @@ public sealed class MishimaOutboxTests
     {
         using IMishimaDatabase db = CreateDatabase();
         string collectionName = "outbox_" + Guid.NewGuid().ToString("N", null);
-        MishimaOutbox outbox = new MishimaOutbox(db, null, collectionName);
+        MishimaDocsOutbox outbox = new MishimaDocsOutbox(db, null, collectionName);
         OutboxTestMessage message = new OutboxTestMessage { Id = 42, Name = "test" };
 
         Robotico.Result.Result result = await outbox.EnqueueAsync(message);
@@ -43,7 +43,7 @@ public sealed class MishimaOutboxTests
         using IMishimaDatabase db = CreateDatabase();
         string collectionName = "outbox_batch_" + Guid.NewGuid().ToString("N", null);
         using IMishimaWriteBatch batch = db.BeginWriteBatch();
-        MishimaOutbox outbox = new MishimaOutbox(db, batch, collectionName);
+        MishimaDocsOutbox outbox = new MishimaDocsOutbox(db, batch, collectionName);
 
         Robotico.Result.Result enqueue = await outbox.EnqueueAsync(new OutboxTestMessage { Id = 7, Name = "tx" });
         Assert.True(enqueue.IsSuccess());
@@ -58,7 +58,7 @@ public sealed class MishimaOutboxTests
     public async Task CommitAsync_without_batch_returns_success()
     {
         using IMishimaDatabase db = CreateDatabase();
-        MishimaOutbox outbox = new MishimaOutbox(db, null, "Outbox");
+        MishimaDocsOutbox outbox = new MishimaDocsOutbox(db, null, "Outbox");
 
         Robotico.Result.Result result = await outbox.CommitAsync();
 
@@ -69,7 +69,7 @@ public sealed class MishimaOutboxTests
     public async Task EnqueueAsync_throws_when_message_null()
     {
         using IMishimaDatabase db = CreateDatabase();
-        MishimaOutbox outbox = new MishimaOutbox(db, null, "Outbox");
+        MishimaDocsOutbox outbox = new MishimaDocsOutbox(db, null, "Outbox");
 
         await Assert.ThrowsAsync<ArgumentNullException>(() => outbox.EnqueueAsync(null!));
     }
@@ -78,7 +78,7 @@ public sealed class MishimaOutboxTests
     public async Task EnqueueAsync_throws_when_canceled()
     {
         using IMishimaDatabase db = CreateDatabase();
-        MishimaOutbox outbox = new MishimaOutbox(db, null, "Outbox");
+        MishimaDocsOutbox outbox = new MishimaDocsOutbox(db, null, "Outbox");
         using (CancellationTokenSource cts = new CancellationTokenSource())
         {
             await cts.CancelAsync();
@@ -91,7 +91,7 @@ public sealed class MishimaOutboxTests
     public async Task CommitAsync_throws_when_canceled()
     {
         using IMishimaDatabase db = CreateDatabase();
-        MishimaOutbox outbox = new MishimaOutbox(db, null, "Outbox");
+        MishimaDocsOutbox outbox = new MishimaDocsOutbox(db, null, "Outbox");
         using (CancellationTokenSource cts = new CancellationTokenSource())
         {
             await cts.CancelAsync();
@@ -104,7 +104,7 @@ public sealed class MishimaOutboxTests
     public async Task EnqueueAsync_returns_error_when_serialization_fails()
     {
         using IMishimaDatabase db = CreateDatabase();
-        MishimaOutbox outbox = new MishimaOutbox(db, null, "Outbox");
+        MishimaDocsOutbox outbox = new MishimaDocsOutbox(db, null, "Outbox");
         CyclicOutboxMessage cyclic = new CyclicOutboxMessage();
         cyclic.Self = cyclic;
 

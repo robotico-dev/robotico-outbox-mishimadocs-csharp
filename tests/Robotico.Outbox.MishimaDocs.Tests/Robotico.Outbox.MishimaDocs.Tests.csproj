@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <RootNamespace>Robotico.Outbox.Mishima.Tests</RootNamespace>
-    <AssemblyName>Robotico.Outbox.Mishima.Tests</AssemblyName>
-    <PackageId>Robotico.Outbox.Mishima.Tests</PackageId>
+    <RootNamespace>Robotico.Outbox.MishimaDocs.Tests</RootNamespace>
+    <AssemblyName>Robotico.Outbox.MishimaDocs.Tests</AssemblyName>
+    <PackageId>Robotico.Outbox.MishimaDocs.Tests</PackageId>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
     <NoWarn>$(NoWarn);CA1707;CA1515;CA1711;CA2007;IDE0005;IDE0090</NoWarn>
@@ -22,6 +22,7 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Robotico.Outbox.Mishima\Robotico.Outbox.Mishima.csproj" />
+    <ProjectReference Include="..\..\src\Robotico.Outbox.MishimaDocs\Robotico.Outbox.MishimaDocs.csproj" />
+    <ProjectReference Include="..\..\..\robotico-repository-mishimadocs-csharp\src\Robotico.Repository.MishimaDocs\Robotico.Repository.MishimaDocs.csproj" />
   </ItemGroup>
 </Project>
