@@ -2,7 +2,7 @@ using System.Text.Json;
 using MishimaDocs;
 using Robotico.Result.Errors;
 
-namespace Robotico.Outbox.Mishima;
+namespace Robotico.Outbox.MishimaDocs;
 
 /// <summary>
 /// MishimaDocs implementation of <see cref="Robotico.Outbox.IOutbox"/> storing one JSON document per enqueued message.
@@ -11,7 +11,7 @@ namespace Robotico.Outbox.Mishima;
 /// <para>Without a write batch, each enqueue persists immediately via <see cref="IMishimaCollection.Insert"/>; <see cref="CommitAsync"/> returns success without additional work.</para>
 /// <para>With a write batch from <c>IMishimaDatabase.BeginWriteBatch()</c>, enqueue records upserts on that batch; call <see cref="CommitAsync"/> once to persist atomically with other batch operations.</para>
 /// </remarks>
-public sealed class MishimaOutbox : Robotico.Outbox.IOutbox
+public sealed class MishimaDocsOutbox : Robotico.Outbox.IOutbox
 {
     private readonly IMishimaDatabase _database;
     private readonly IMishimaWriteBatch? _writeBatch;
@@ -23,7 +23,7 @@ public sealed class MishimaOutbox : Robotico.Outbox.IOutbox
     /// <param name="database">Database handle.</param>
     /// <param name="writeBatch">Optional batch from <c>BeginWriteBatch()</c> on the same database.</param>
     /// <param name="collectionName">Target collection name (default <c>Outbox</c>).</param>
-    public MishimaOutbox(IMishimaDatabase database, IMishimaWriteBatch? writeBatch = null, string collectionName = "Outbox")
+    public MishimaDocsOutbox(IMishimaDatabase database, IMishimaWriteBatch? writeBatch = null, string collectionName = "Outbox")
     {
         ArgumentNullException.ThrowIfNull(database);
         ArgumentNullException.ThrowIfNull(collectionName);
@@ -45,17 +45,17 @@ public sealed class MishimaOutbox : Robotico.Outbox.IOutbox
         cancellationToken.ThrowIfCancellationRequested();
         try
         {
-            string payload = JsonSerializer.Serialize(message, message.GetType(), MishimaOutboxJsonOptions.Instance);
+            string payload = JsonSerializer.Serialize(message, message.GetType(), MishimaDocsOutboxJsonOptions.Instance);
             string messageType = message.GetType().AssemblyQualifiedName ?? message.GetType().FullName ?? "Unknown";
             string documentId = Guid.NewGuid().ToString("N", null);
-            MishimaOutboxMessageDocument doc = new()
+            MishimaDocsOutboxMessageDocument doc = new()
             {
                 Id = documentId,
                 MessageType = messageType,
                 Payload = payload,
                 CreatedAtUtc = DateTime.UtcNow,
             };
-            JsonElement element = JsonSerializer.SerializeToElement(doc, MishimaOutboxJsonOptions.Instance);
+            JsonElement element = JsonSerializer.SerializeToElement(doc, MishimaDocsOutboxJsonOptions.Instance);
             if (_writeBatch is null)
             {
                 IMishimaCollection collection = _database.GetCollection(_collectionName);

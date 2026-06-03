@@ -1,9 +1,9 @@
 
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Robotico.Outbox.Mishima", "src\Robotico.Outbox.Mishima\Robotico.Outbox.Mishima.csproj", "{C3D4E5F6-7890-ABCD-EF12-345678901234}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Robotico.Outbox.MishimaDocs", "src\Robotico.Outbox.MishimaDocs\Robotico.Outbox.MishimaDocs.csproj", "{C3D4E5F6-7890-ABCD-EF12-345678901234}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Robotico.Outbox.Mishima.Tests", "tests\Robotico.Outbox.Mishima.Tests\Robotico.Outbox.Mishima.Tests.csproj", "{D4E5F678-90AB-CDEF-1234-567890123456}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Robotico.Outbox.MishimaDocs.Tests", "tests\Robotico.Outbox.MishimaDocs.Tests\Robotico.Outbox.MishimaDocs.Tests.csproj", "{D4E5F678-90AB-CDEF-1234-567890123456}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

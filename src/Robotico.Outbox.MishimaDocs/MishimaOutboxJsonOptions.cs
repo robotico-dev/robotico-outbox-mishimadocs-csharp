@@ -1,8 +1,8 @@
 using System.Text.Json;
 
-namespace Robotico.Outbox.Mishima;
+namespace Robotico.Outbox.MishimaDocs;
 
-internal static class MishimaOutboxJsonOptions
+internal static class MishimaDocsOutboxJsonOptions
 {
     internal static readonly JsonSerializerOptions Instance = new()
     {

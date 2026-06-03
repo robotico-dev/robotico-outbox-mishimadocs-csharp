@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <RootNamespace>Robotico.Outbox.Mishima</RootNamespace>
-    <AssemblyName>Robotico.Outbox.Mishima</AssemblyName>
+    <RootNamespace>Robotico.Outbox.MishimaDocs</RootNamespace>
+    <AssemblyName>Robotico.Outbox.MishimaDocs</AssemblyName>
     <PackageProjectUrl>https://github.com/robotico-dev/robotico-outbox-mishimadocs-csharp</PackageProjectUrl>
     <RepositoryUrl>https://github.com/robotico-dev/robotico-outbox-mishimadocs-csharp</RepositoryUrl>
     <RepositoryBranch>main</RepositoryBranch>
@@ -24,6 +24,6 @@
     <PackageReference Include="MishimaDocs" />
   </ItemGroup>
   <ItemGroup>
-    <InternalsVisibleTo Include="Robotico.Outbox.Mishima.Tests" />
+    <InternalsVisibleTo Include="Robotico.Outbox.MishimaDocs.Tests" />
   </ItemGroup>
 </Project>
