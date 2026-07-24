@@ -10,7 +10,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <Version>1.1.1</Version>
+    <Version>1.1.2</Version>
     <Product>Robotico.Outbox.MishimaDocs</Product>
     <PackageId>Robotico.Outbox.MishimaDocs</PackageId>
     <Title>Robotico.Outbox.MishimaDocs</Title>
