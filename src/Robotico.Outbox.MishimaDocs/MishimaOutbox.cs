@@ -89,12 +89,24 @@ public sealed class MishimaDocsOutbox : Robotico.Outbox.IOutbox
 
         try
         {
-            _writeBatch.Commit();
-            return Task.FromResult(Robotico.Result.Result.Success());
+            return CommitWriteBatchAsync(cancellationToken);
         }
         catch (MishimaPersistenceException ex)
         {
             return Task.FromResult(Robotico.Result.Result.Error(new ExceptionError(ex)));
+        }
+    }
+
+    private async Task<Robotico.Result.Result> CommitWriteBatchAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            await _writeBatch!.CommitAsync(cancellationToken).ConfigureAwait(false);
+            return Robotico.Result.Result.Success();
+        }
+        catch (MishimaPersistenceException ex)
+        {
+            return Robotico.Result.Result.Error(new ExceptionError(ex));
         }
     }
 }

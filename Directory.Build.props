@@ -10,7 +10,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <Version>1.0.0</Version>
+    <Version>1.1.1</Version>
     <Product>Robotico.Outbox.MishimaDocs</Product>
     <PackageId>Robotico.Outbox.MishimaDocs</PackageId>
     <Title>Robotico.Outbox.MishimaDocs</Title>
@@ -25,8 +25,8 @@
     <PackageOutputPath>$([MSBuild]::EnsureTrailingSlash('$(_RoboticoCsharpNuGetsDir)'))</PackageOutputPath>
   </PropertyGroup>
 
-  <!-- MishimaDocs engine: two levels up from this adapter folder → workspace root, then mishima-suite-X (README layout). -->
+  <!-- MishimaDocs engine: two levels up from this adapter folder → workspace root, then mishima-suite (README layout). -->
   <PropertyGroup>
-    <MishimaDocsProjectPath>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\mishima-suite-X\mishima-docs\src\MishimaDocs\MishimaDocs.csproj'))</MishimaDocsProjectPath>
+    <MishimaDocsProjectPath>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\mishima-suite\mishima-docs\src\MishimaDocs\MishimaDocs.csproj'))</MishimaDocsProjectPath>
   </PropertyGroup>
 </Project>
